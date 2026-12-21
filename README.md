@@ -29,14 +29,14 @@ Core features planned for the initial release:
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, React 19) |
-| Language | [TypeScript 5](https://www.typescriptlang.org) |
-| Styling & UI | [Tailwind CSS 4](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) (Radix UI), [Hugeicons](https://hugeicons.com) |
-| Database | [MongoDB](https://www.mongodb.com) with [Mongoose 9](https://mongoosejs.com) |
-| Authentication | [NextAuth.js v4](https://next-auth.js.org) & `bcrypt` |
-| Deployment | [Vercel](https://vercel.com) (planned) |
+| Layer          | Technology                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Framework      | [Next.js 16](https://nextjs.org) (App Router, React 19)                                                                      |
+| Language       | [TypeScript 5](https://www.typescriptlang.org)                                                                               |
+| Styling & UI   | [Tailwind CSS 4](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) (Radix UI), [Hugeicons](https://hugeicons.com) |
+| Database       | [MongoDB](https://www.mongodb.com) with [Mongoose 9](https://mongoosejs.com)                                                 |
+| Authentication | [NextAuth.js v4](https://next-auth.js.org) & `bcrypt`                                                                        |
+| Deployment     | [Vercel](https://vercel.com) (planned)                                                                                       |
 
 ## Getting Started
 
@@ -94,12 +94,12 @@ Core features planned for the initial release:
 
 ### Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts the local Next.js development server |
-| `npm run build` | Builds the application for production |
-| `npm run start` | Runs the built production server |
-| `npm run lint` | Runs ESLint across the codebase |
+| Command         | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Starts the local Next.js development server |
+| `npm run build` | Builds the application for production       |
+| `npm run start` | Runs the built production server            |
+| `npm run lint`  | Runs ESLint across the codebase             |
 
 ## Project Structure
 
