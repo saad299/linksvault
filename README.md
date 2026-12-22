@@ -1,4 +1,4 @@
-# LinksVault (`link_vault/`)
+# LinksVault
 
 Stop losing links you actually need. **LinksVault** is a free, full-stack link manager that lets you paste any URL, automatically fetch its metadata, organize it with tags, and find it again in seconds.
 
