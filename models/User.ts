@@ -1,47 +1,54 @@
-import mongoose from "mongoose";
+import mongoose, { Model, Schema } from "mongoose";
+
+export type AuthProvider = "credentials" | "google" | "github";
 
 export interface IUser {
-    name: string;
-    email: string;
-    password: string;
-    createdAt: Date;
-    updatedAt?: Date;
-    _id: string;
-    __v: number;
-    _doc?: IUser;
-    toJSON: () => IUser;
-    toObject: () => IUser;
-    save: () => Promise<IUser>;
-    deleteOne: () => Promise<void>;
-    findById: (id: string) => Promise<IUser>;
-    findByIdAndUpdate: (id: string, update: Partial<IUser>) => Promise<IUser>;
-    findByIdAndDelete: (id: string) => Promise<void>;
+  _id: mongoose.Types.ObjectId;
+  name: string;
+  email: string;
+  password?: string;
+  image?: string;
+  provider: AuthProvider;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-const userSchema = new mongoose.Schema<IUser>({
+const userSchema = new Schema<IUser>(
+  {
     name: {
-        type: String,
-        required: true,
+      type: String,
+      required: true,
+      trim: true,
     },
     email: {
-        type: String,
-        required: true,
-        unique: true,
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
     password: {
-        type: String,
-        required: true,
+      type: String,
+      required: false,
+      select: false,
     },
-    createdAt: {
-        type: Date,
-        default: Date.now,
+    image: {
+      type: String,
+      required: false,
     },
-    updatedAt: {
-        type: Date,
-        default: Date.now,
+    provider: {
+      type: String,
+      enum: ["credentials", "google", "github"],
+      default: "credentials",
     },
-})
+  },
+  {
+    timestamps: true,
+  }
+);
 
-const User = mongoose.model<IUser>("User", userSchema);
+const User: Model<IUser> =
+  (mongoose.models.User as Model<IUser>) ||
+  mongoose.model<IUser>("User", userSchema);
 
 export default User;
